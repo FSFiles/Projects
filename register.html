@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Depo Express Services pvt.Ltd - Book Service</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 40px 0;
+        }
+        
+        .booking-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .booking-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        
+        .booking-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .booking-header h2 {
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .booking-body {
+            padding: 40px;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 10px;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        
+        .payment-option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 10px;
+        }
+        
+        .payment-option:hover {
+            border-color: var(--primary-color);
+            background: #f8f9ff;
+        }
+        
+        .payment-option input[type="radio"] {
+            margin-right: 15px;
+        }
+        
+        .payment-option i {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: var(--primary-color);
+        }
+        
+        .btn-book-now {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 15px 40px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .btn-book-now:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+        
+        .agreement-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        /* Success Animation */
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+        }
+        
+        .success-overlay.show {
+            display: flex;
+        }
+        
+        .checkmark-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: scaleIn 0.5s ease-out;
+            box-shadow: 0 20px 60px rgba(0, 184, 148, 0.4);
+        }
+        
+        @keyframes scaleIn {
+            0% {
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        .checkmark {
+            width: 80px;
+            height: 80px;
+            position: relative;
+        }
+        
+        .checkmark::after {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 5px;
+            width: 40px;
+            height: 70px;
+            border: solid white;
+            border-width: 0 8px 8px 0;
+            transform: rotate(45deg);
+            animation: checkmarkDraw 0.6s ease-out 0.4s forwards;
+            opacity: 0;
+        }
+        
+        @keyframes checkmarkDraw {
+            0% {
+                opacity: 0;
+                transform: rotate(45deg) scale(0.5);
+            }
+            100% {
+                opacity: 1;
+                transform: rotate(45deg) scale(1);
+            }
+        }
+        
+        .success-message {
+            text-align: center;
+            margin-top: 30px;
+            animation: fadeInUp 0.8s ease-out 0.8s forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .success-message h2 {
+            color: #00b894;
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .success-message p {
+            color: #666;
+            font-size: 1.2rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .btn-home {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 40px;
+            font-weight: 600;
+            margin-top: 30px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-home:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+        
+        .express-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .express-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, #00b894, transparent);
+            height: 2px;
+            animation: expressSpeed 1s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes expressSpeed {
+            0% {
+                width: 0;
+                opacity: 1;
+                left: 50%;
+            }
+            100% {
+                width: 100%;
+                opacity: 0;
+                left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="booking-container">
+        <div class="booking-card">
+            <div class="booking-header">
+                <h2><i class="bi bi-calendar-check me-2"></i>Book Your Service</h2>
+            </div>
+            <div class="booking-body">
+                <form id="bookingForm">
+                    <!-- Name -->
+                    <div class="mb-4">
+                        <label for="fullName" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <!-- Age -->
+                    <div class="mb-4">
+                        <label for="age" class="form-label">Age</label>
+                        <input type="number" class="form-control" id="age" placeholder="Enter your age" min="18" max="100" required>
+                    </div>
+                    
+                    <!-- Current Location -->
+                    <div class="mb-4">
+                        <label for="location" class="form-label">Current Location (Google Maps Link)</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                            <input type="url" class="form-control" id="location" placeholder="Paste Google Maps link here" required>
+                        </div>
+                        <div class="form-text text-muted">Share your location via Google Maps for faster service</div>
+                    </div>
+                    
+                    <!-- Service Selection -->
+                    <div class="mb-4">
+                        <label for="service" class="form-label">Select Service</label>
+                        <select class="form-select" id="service" required>
+                            <option value="" selected disabled>Choose a service</option>
+                            <option value="Petrol Delivery">Petrol Delivery</option>
+                            <option value="Bike Mechanics">Bike Mechanics</option>
+                            <option value="Car Mechanics">Car Mechanics</option>
+                            <option value="Ambulance Services">Ambulance Services</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Payment Method -->
+                    <div class="mb-4">
+                        <label class="form-label">Payment Method</label>
+                        <div class="payment-option">
+                            <input type="radio" name="payment" id="cash" value="Cash" required>
+                            <i class="bi bi-cash"></i>
+                            <label for="cash" class="mb-0 fw-bold">Cash on Service</label>
+                        </div>
+                        <div class="payment-option">
+                            <input type="radio" name="payment" id="upi" value="UPI" required>
+                            <i class="bi bi-phone"></i>
+                            <label for="upi" class="mb-0 fw-bold">UPI Payment</label>
+                        </div>
+                        <div class="payment-option">
+                            <input type="radio" name="payment" id="card" value="Card" required>
+                            <i class="bi bi-credit-card"></i>
+                            <label for="card" class="mb-0 fw-bold">Credit/Debit Card</label>
+                        </div>
+                    </div>
+                    
+                    <!-- Agreement Section -->
+                    <div class="agreement-section">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="agreement" required>
+                            <label class="form-check-label" for="agreement">
+                                I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms and Conditions</a> and 
+                                <a href="#" data-bs-toggle="modal" data-bs-target="#licenseModal">License Agreement</a>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Book Button -->
+                    <button type="submit" class="btn btn-book-now">
+                        <i class="bi bi-check-circle me-2"></i>Book Now
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Success Overlay -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="express-lines" id="expressLines"></div>
+        <div class="checkmark-circle">
+            <div class="checkmark"></div>
+        </div>
+        <div class="success-message">
+            <h2>Thank You!</h2>
+            <p>Thanks for Booking! Your service will be processed and our team will contact you in a few moments of your Precious Time.</p>
+            <a href="index.html" class="btn-home">Back to Home</a>
+        </div>
+    </div>
+    
+    <!-- Terms Modal -->
+    <div class="modal fade" id="termsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Terms and Conditions</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>By using our services, you agree to the following terms:</p>
+                    <ul>
+                        <li>Service availability is subject to location and operational hours</li>
+                        <li>Payment must be made as per the selected method</li>
+                        <li>Cancellation policies apply as per service type</li>
+                        <li>We reserve the right to refuse service in certain conditions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- License Modal -->
+    <div class="modal fade" id="licenseModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">License Agreement</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>This service is licensed under the following conditions:</p>
+                    <ul>
+                        <li>All services are provided "as is" without warranties</li>
+                        <li>User data is protected as per privacy policy</li>
+                        <li>Service marks and logos are proprietary</li>
+                        <li>Unauthorized use is strictly prohibited</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Pre-fill service if coming from index.html
+        document.addEventListener('DOMContentLoaded', function() {
+            const selectedService = localStorage.getItem('selectedService');
+            if (selectedService) {
+                document.getElementById('service').value = selectedService;
+                localStorage.removeItem('selectedService');
+            }
+        });
+        
+        // Form submission
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success overlay
+            const overlay = document.getElementById('successOverlay');
+            overlay.classList.add('show');
+            
+            // Create express speed lines
+            const linesContainer = document.getElementById('expressLines');
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const line = document.createElement('div');
+                    line.className = 'express-line';
+                    line.style.top = Math.random() * 100 + '%';
+                    line.style.animationDelay = (i * 0.1) + 's';
+                    linesContainer.appendChild(line);
+                    
+                    setTimeout(() => line.remove(), 1000);
+                }, i * 100);
+            }
+        });
+    </script>
+</body>
+</html>

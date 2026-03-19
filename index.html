@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Depo Express Services pvt.Ltd</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+        }
+        .navbar-brand img {
+            width: 50px;
+            height: auto;
+            margin-right: 10px;
+        }
+        .nav-link {
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            border-radius: 10px;
+        }
+        .dropdown-item:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+        .btn-login-nav {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white !important;
+            border-radius: 25px;
+            padding: 8px 25px !important;
+            transition: all 0.3s ease;
+        }
+        .btn-login-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .profile-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 100px 0;
+            color: white;
+            text-align: center;
+        }
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .hero-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-title h2 {
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            height: 100%;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: white;
+        }
+        .service-card h4 {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .service-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .btn-book {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 10px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+        .btn-book:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+            color: white;
+        }
+
+        /* Service Detail Modal */
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+        }
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+        .modal-body {
+            padding: 30px;
+        }
+
+        /* Features Carousel */
+        .features-section {
+            padding: 80px 0;
+        }
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin: 20px;
+        }
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        .feature-card h4 {
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .carousel-indicators button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+        }
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="Assests/2.png" alt="Depo Express Logo">
+                Depo Express
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown">
+                            Services
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#services"><i class="bi bi-fuel-pump me-2"></i>Petrol Delivery</a></li>
+                            <li><a class="dropdown-item" href="#services"><i class="bi bi-bicycle me-2"></i>Bike Mechanics</a></li>
+                            <li><a class="dropdown-item" href="#services"><i class="bi bi-car-front me-2"></i>Car Mechanics</a></li>
+                            <li><a class="dropdown-item" href="#services"><i class="bi bi-heart-pulse me-2"></i>Ambulance Services</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="featuresDropdown" role="button" data-bs-toggle="dropdown">
+                            Features
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#features">24/7 Support</a></li>
+                            <li><a class="dropdown-item" href="#features">Fast Response</a></li>
+                            <li><a class="dropdown-item" href="#features">Expert Team</a></li>
+                            <li><a class="dropdown-item" href="#features">Affordable Pricing</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About Us</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="Login.html" class="btn btn-login-nav">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <h1>Welcome to Depo Express</h1>
+            <p>Your One-Stop Solution for Emergency Vehicle Services</p>
+            <a href="#services" class="btn btn-light btn-lg rounded-pill px-5">Explore Services</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p class="text-muted">Click on any service to book now</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card" data-bs-toggle="modal" data-bs-target="#serviceModal" onclick="setService('Petrol Delivery')">
+                        <div class="service-icon">
+                            <i class="bi bi-fuel-pump"></i>
+                        </div>
+                        <h4>Petrol Delivery</h4>
+                        <p>Running out of fuel? We deliver petrol to your location quickly and safely.</p>
+                        <button class="btn btn-book">Book Now</button>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card" data-bs-toggle="modal" data-bs-target="#serviceModal" onclick="setService('Bike Mechanics')">
+                        <div class="service-icon">
+                            <i class="bi bi-bicycle"></i>
+                        </div>
+                        <h4>Bike Mechanics</h4>
+                        <p>Professional bike repair and maintenance services at your doorstep.</p>
+                        <button class="btn btn-book">Book Now</button>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card" data-bs-toggle="modal" data-bs-target="#serviceModal" onclick="setService('Car Mechanics')">
+                        <div class="service-icon">
+                            <i class="bi bi-car-front"></i>
+                        </div>
+                        <h4>Car Mechanics</h4>
+                        <p>Expert car repair services with genuine spare parts and warranty.</p>
+                        <button class="btn btn-book">Book Now</button>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card" data-bs-toggle="modal" data-bs-target="#serviceModal" onclick="setService('Ambulance Services')">
+                        <div class="service-icon">
+                            <i class="bi bi-heart-pulse"></i>
+                        </div>
+                        <h4>Ambulance Services</h4>
+                        <p>Emergency medical transportation with trained paramedics 24/7.</p>
+                        <button class="btn btn-book">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Detail Modal -->
+    <div class="modal fade" id="serviceModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Service Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="modalDescription">Service description will appear here.</p>
+                    <div class="d-grid">
+                        <a href="register.html" class="btn btn-book">Proceed to Book</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Carousel Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose Us</h2>
+                <p class="text-muted">Benefits of our services</p>
+            </div>
+            <div id="featuresCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#featuresCarousel" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#featuresCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#featuresCarousel" data-bs-slide-to="2"></button>
+                    <button type="button" data-bs-target="#featuresCarousel" data-bs-slide-to="3"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="bi bi-clock-history"></i>
+                            </div>
+                            <h4>24/7 Availability</h4>
+                            <p>Our services are available round the clock. No matter when you need us, we're just a call away. Day or night, weekday or weekend, we've got you covered.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="bi bi-lightning-charge"></i>
+                            </div>
+                            <h4>Fast Response Time</h4>
+                            <p>We understand emergencies don't wait. Our team reaches your location within 30 minutes of booking. Quick, efficient, and reliable service every time.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="bi bi-award"></i>
+                            </div>
+                            <h4>Expert Professionals</h4>
+                            <p>Our team consists of certified and experienced professionals. From mechanics to paramedics, everyone is trained to handle emergencies with expertise.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="bi bi-cash-stack"></i>
+                            </div>
+                            <h4>Affordable Pricing</h4>
+                            <p>Quality service doesn't have to break the bank. We offer competitive pricing with no hidden charges. Transparent billing and multiple payment options available.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#featuresCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#featuresCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="fw-bold mb-4">About Depo Express</h2>
+                    <p class="lead">Your trusted partner for emergency vehicle services.</p>
+                    <p>Depo Express Services Pvt. Ltd. is dedicated to providing fast, reliable, and professional vehicle assistance services. Whether you need fuel delivery, mechanical repairs, or emergency medical transport, we're here to help 24/7.</p>
+                    <p>With years of experience and a team of skilled professionals, we've helped thousands of customers get back on the road safely and quickly.</p>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="Assests/2.png" alt="About Us" class="img-fluid rounded-3 shadow" style="max-width: 300px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4 text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 Depo Express Services Pvt. Ltd. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function setService(serviceName) {
+            document.getElementById('modalTitle').textContent = serviceName;
+            const descriptions = {
+                'Petrol Delivery': 'Our petrol delivery service ensures you never get stranded. We deliver high-quality fuel to your location within 30 minutes. Safe, secure, and hassle-free fuel delivery at your doorstep.',
+                'Bike Mechanics': 'Our certified bike mechanics provide comprehensive repair and maintenance services. From flat tires to engine issues, we handle it all with expertise and genuine parts.',
+                'Car Mechanics': 'Professional car repair services with state-of-the-art diagnostic tools. Our mechanics are trained to handle all car brands and models with precision and care.',
+                'Ambulance Services': 'Emergency medical services with fully equipped ambulances and trained paramedics. We provide rapid response for medical emergencies with life support equipment.'
+            };
+            document.getElementById('modalDescription').textContent = descriptions[serviceName];
+            
+            // Store selected service in localStorage
+            localStorage.setItem('selectedService', serviceName);
+        }
+    </script>
+</body>
+</html>
